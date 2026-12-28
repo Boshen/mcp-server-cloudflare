@@ -1,7 +1,7 @@
 import { Cloudflare } from 'cloudflare'
 import { env } from 'cloudflare:test'
 import { http, HttpResponse } from 'msw'
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vite-plus/test'
 
 import { server } from '@repo/mcp-common/src/test/msw-server'
 

@@ -5,7 +5,7 @@ import {
 	OAuthError as ProviderOAuthError,
 } from '@cloudflare/workers-oauth-provider'
 import { http, HttpResponse } from 'msw'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
 import { generatePKCECodes, refreshAuthToken } from './cloudflare-auth'
 import {

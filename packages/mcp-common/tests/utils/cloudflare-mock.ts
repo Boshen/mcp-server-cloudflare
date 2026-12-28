@@ -1,4 +1,4 @@
-import { vi } from 'vitest'
+import { vi } from 'vite-plus/test'
 
 import type { Account } from 'cloudflare/resources/accounts/accounts.mjs'
 

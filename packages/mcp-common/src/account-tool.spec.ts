@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 import { z } from 'zod'
 
 import { AccountManager, CF_ACCOUNT_ID_HEADER } from './account-manager'

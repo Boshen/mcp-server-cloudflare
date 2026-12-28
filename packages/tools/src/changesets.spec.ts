@@ -1,5 +1,5 @@
 import { program } from '@commander-js/extra-typings'
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vite-plus/test'
 
 import { getPublishedPackages } from './changesets'
 

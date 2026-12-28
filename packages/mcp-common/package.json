@@ -5,9 +5,8 @@
 	"sideEffects": false,
 	"main": "./src/index.ts",
 	"scripts": {
-		"check:lint": "run-eslint-workers",
 		"check:types": "run-tsc",
-		"test": "vitest run",
+		"test": "vp test run",
 		"test:coverage": "run-vitest-coverage"
 	},
 	"dependencies": {
@@ -23,15 +22,16 @@
 		"zod": "4.4.3"
 	},
 	"devDependencies": {
-		"@cloudflare/vitest-pool-workers": "0.16.11",
-		"@repo/eslint-config": "workspace:*",
+		"@cloudflare/vitest-plugin": "1.13.2",
 		"@repo/tools": "workspace:*",
 		"@repo/typescript-config": "workspace:*",
 		"@sentry/types": "8.9.2",
 		"@types/node": "22.15.17",
-		"@vitest/ui": "4.1.8",
+		"@vitest/ui": "catalog:",
 		"msw": "2.14.6",
-		"vitest": "4.1.8",
+		"vite": "catalog:",
+		"vite-plus": "catalog:",
+		"vitest": "catalog:",
 		"wrangler": "4.149.0"
 	},
 	"type": "module"

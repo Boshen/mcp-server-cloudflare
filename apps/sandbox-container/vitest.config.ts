@@ -1,14 +1,14 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
-import { cloudflareTest } from '@cloudflare/vitest-pool-workers'
-import { defineConfig } from 'vitest/config'
+import { cloudflareTest } from '@cloudflare/vitest-plugin'
+import { defineConfig } from 'vite-plus'
 import { experimental_readRawConfig } from 'wrangler'
 
 import type { Env } from './server/sandbox.server.context'
 
 /**
- * The pool's bundled wrangler predates the durable_object container scheduling policy and rejects
- * wrangler.jsonc. No test starts a container, so give the pool a copy without `containers`.
+ * The pool needs Docker when wrangler.jsonc has `containers`. No test starts a container, so give the
+ * pool a copy without them.
  */
 function writePoolConfig(): string {
 	const { rawConfig } = experimental_readRawConfig({ config: `${__dirname}/wrangler.jsonc` })

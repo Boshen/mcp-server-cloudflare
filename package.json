@@ -12,32 +12,34 @@
 	"scripts": {
 		"changeset:new": "run-changeset-new",
 		"check:deps": "syncpack lint",
-		"check:format": "prettier . --check --cache --ignore-unknown",
+		"check:format": "vp fmt --check",
+		"check:lint": "vp lint",
 		"check:turbo": "run-turbo check",
 		"types": "run-turbo types",
 		"test:ci": "run-vitest-ci",
-		"test": "vitest run --passWithNoTests",
-		"fix:format": "prettier . --write --cache --ignore-unknown",
+		"test": "vp test run --passWithNoTests",
+		"fix:format": "vp fmt",
+		"fix:lint": "vp lint --fix",
 		"fix:deps": "run-fix-deps",
-		"test:watch": "vitest",
+		"test:watch": "vp test",
 		"eval:ci": "run-turbo eval:ci",
 		"eval:dev": "run-turbo eval:dev",
 		"update-deps": "syncpack update"
 	},
 	"devDependencies": {
 		"@changesets/cli": "2.28.1",
-		"@cloudflare/vitest-pool-workers": "0.16.11",
+		"@cloudflare/oxlint-config": "0.4.0",
+		"@cloudflare/vitest-plugin": "1.13.2",
 		"@cloudflare/workers-types": "4.20250416.0",
-		"@ianvs/prettier-plugin-sort-imports": "4.4.1",
-		"@repo/eslint-config": "workspace:*",
 		"@repo/tools": "workspace:*",
 		"@repo/typescript-config": "workspace:*",
-		"@vitest/ui": "4.1.8",
-		"prettier": "3.5.3",
+		"@vitest/ui": "catalog:",
 		"syncpack": "13.0.3",
 		"turbo": "2.5.0",
 		"typescript": "5.5.4",
-		"vitest": "4.1.8"
+		"vite": "catalog:",
+		"vite-plus": "catalog:",
+		"vitest": "catalog:"
 	},
 	"packageManager": "pnpm@10.8.0",
 	"pnpm": {
@@ -47,8 +49,11 @@
 			"workerd"
 		],
 		"overrides": {
+			"@cloudflare/workers-types": "4.20250416.0",
 			"esbuild": "0.27.3",
-			"@types/node": "22.15.17"
+			"@types/node": "22.15.17",
+			"vite": "catalog:",
+			"vitest": "catalog:"
 		}
 	}
 }

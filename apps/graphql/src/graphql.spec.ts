@@ -1,6 +1,6 @@
 import { env } from 'cloudflare:test'
 import { http, HttpResponse } from 'msw'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 
 import { server } from '@repo/mcp-common/src/test/msw-server'
 import { testStatelessMcpApp } from '@repo/mcp-common/src/test/stateless-app'

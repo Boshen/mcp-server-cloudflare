@@ -1,5 +1,5 @@
 import { http, HttpResponse } from 'msw'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { createCloudflareOAuthRouter } from './oauth-router'
 import { server } from './test/msw-server'

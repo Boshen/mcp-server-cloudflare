@@ -2,7 +2,7 @@
 /** @type {import("syncpack").RcFile} */
 const config = {
 	indent: '\t',
-	lintFormatting: false, // handled by prettier
+	lintFormatting: false, // handled by Oxfmt
 	versionGroups: [
 		{
 			label: 'use the workspace catalog for the MCP migration stack',
@@ -33,28 +33,14 @@ const config = {
 			pinVersion: '4.1.1',
 		},
 		{
-			label: 'pin vitest compatible with @cloudflare/vitest-pool-workers',
-			dependencies: ['vitest', '@vitest/ui'],
-			pinVersion: '4.1.8',
+			label: 'use the workspace catalog for Vite+',
+			dependencies: ['@vitest/ui', 'vite', 'vite-plus', 'vitest'],
+			pinVersion: 'catalog:',
 		},
 		{
-			label: 'pin typescript for eslint',
+			label: 'pin typescript',
 			dependencies: ['typescript'],
 			pinVersion: '5.5.4',
-		},
-		{
-			label: `pin eslint and all it's plugins for eslint v8`,
-			dependencies: [
-				'eslint',
-				'@types/eslint',
-				'eslint-config-prettier',
-				'eslint-plugin-react-hooks',
-				'eslint-plugin-unused-imports',
-				'@typescript-eslint/eslint-plugin',
-				'@typescript-eslint/parser',
-			],
-			// snapTo removes it from syncpack update list, which is the main goal
-			snapTo: ['@repo/eslint-config'],
 		},
 		{
 			label: 'use zod v4 in packages/tools',
@@ -72,6 +58,10 @@ const config = {
 				'@modelcontextprotocol/sdk',
 				'@modelcontextprotocol/server',
 				'agents',
+				'@vitest/ui',
+				'vite',
+				'vite-plus',
+				'vitest',
 			],
 			isIgnored: true,
 		},

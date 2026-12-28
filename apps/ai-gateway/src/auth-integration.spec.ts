@@ -1,6 +1,6 @@
 import { getOAuthApi } from '@cloudflare/workers-oauth-provider'
 import { env, reset } from 'cloudflare:test'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 
 import worker from './ai-gateway.app'
 

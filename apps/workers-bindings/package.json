@@ -3,25 +3,26 @@
 	"version": "0.6.0",
 	"private": true,
 	"scripts": {
-		"check:lint": "run-eslint-workers",
 		"check:types": "run-tsc",
 		"deploy": "run-wrangler-deploy",
 		"deploy:staging": "wrangler deploy --env staging",
 		"deploy:production": "wrangler deploy --env production",
-		"eval:dev": "start-server-and-test --expect 404 eval:server http://localhost:8977 'vitest --testTimeout=60000 --config vitest.config.evals.ts'",
+		"eval:dev": "start-server-and-test --expect 404 eval:server http://localhost:8977 'vp test --testTimeout=60000 --config vitest.config.evals.ts'",
 		"eval:server": "wrangler dev --var ENVIRONMENT:test --var DEV_DISABLE_OAUTH:true --var DEV_CLOUDFLARE_EMAIL:mcp-server-eval-account@workers-for-platforms-dev.cfdata.org --inspector-port 9230 --port 8977",
-		"eval:ci": "start-server-and-test --expect 404 eval:server http://localhost:8977 'vitest run --testTimeout=60000 --config vitest.config.evals.ts'",
+		"eval:ci": "start-server-and-test --expect 404 eval:server http://localhost:8977 'vp test run --testTimeout=60000 --config vitest.config.evals.ts'",
 		"dev": "wrangler dev",
 		"start": "wrangler dev",
 		"types": "wrangler types",
-		"test": "vitest run"
+		"test": "vp test run"
 	},
 	"devDependencies": {
-		"@cloudflare/vitest-pool-workers": "0.16.11",
+		"@cloudflare/vitest-plugin": "1.13.2",
 		"@types/node": "22.15.17",
 		"marked": "15.0.7",
 		"typescript": "5.5.4",
-		"vitest": "4.1.8",
+		"vite": "catalog:",
+		"vite-plus": "catalog:",
+		"vitest": "catalog:",
 		"wrangler": "4.149.0"
 	},
 	"dependencies": {

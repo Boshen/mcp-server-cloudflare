@@ -1,4 +1,4 @@
-import { assert, expect } from 'vitest'
+import { assert, expect } from 'vite-plus/test'
 import { describeEval } from 'vitest-evals'
 import { z } from 'zod'
 

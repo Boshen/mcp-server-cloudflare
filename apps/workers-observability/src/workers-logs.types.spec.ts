@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { V4Schema } from '@repo/mcp-common/src/v4-api'
 

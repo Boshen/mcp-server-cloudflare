@@ -1,7 +1,7 @@
 import { getOAuthApi } from '@cloudflare/workers-oauth-provider'
 import { env } from 'cloudflare:test'
 import { http, HttpResponse } from 'msw'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { createAuthHandlers } from './cloudflare-oauth-handler'
 import { createCloudflareOAuthRouter } from './oauth-router'

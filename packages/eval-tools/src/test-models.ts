@@ -1,7 +1,7 @@
 import { createAiGateway } from 'ai-gateway-provider'
 import { createUnified } from 'ai-gateway-provider/providers/unified'
 import { env } from 'cloudflare:workers'
-import { describe } from 'vitest'
+import { describe } from 'vite-plus/test'
 
 import type { LanguageModel } from 'ai'
 

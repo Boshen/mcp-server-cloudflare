@@ -11,8 +11,6 @@ node_modules
 .pnp
 .pnp.js
 
-.eslintcache
-
 # Local env files
 .env
 .env.local
@@ -23,6 +21,7 @@ node_modules
 *.env
 
 # Testing
+.vitest/
 coverage
 
 # Turbo

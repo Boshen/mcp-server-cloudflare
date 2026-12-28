@@ -11,7 +11,7 @@
 		"bin": "bin"
 	},
 	"dependencies": {
-		"@cloudflare/vitest-pool-workers": "0.16.11",
+		"@cloudflare/vitest-plugin": "1.13.2",
 		"@modelcontextprotocol/client": "catalog:",
 		"@modelcontextprotocol/sdk": "catalog:",
 		"agents": "catalog:",
@@ -23,6 +23,9 @@
 	"devDependencies": {
 		"@repo/typescript-config": "workspace:*",
 		"@types/node": "22.15.17",
+		"vite": "catalog:",
+		"vite-plus": "catalog:",
+		"vitest": "catalog:",
 		"vitest-evals": "0.1.4"
 	}
 }

@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vite-plus/test'
 
 import { formatDocsResults, queryAiSearch, registerDocsTools } from './docs-ai-search.tools'
 

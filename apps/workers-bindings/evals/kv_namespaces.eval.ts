@@ -1,4 +1,4 @@
-import { expect } from 'vitest'
+import { expect } from 'vite-plus/test'
 import { describeEval } from 'vitest-evals'
 
 import { runTask } from '@repo/eval-tools/src/runTask'

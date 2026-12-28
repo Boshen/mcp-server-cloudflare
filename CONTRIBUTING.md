@@ -12,7 +12,6 @@ This monorepo has two top-level directories: `/apps` and `/packages`.
   - [apps/radar](apps/radar)
   - [apps/cloudflare-one-casb](apps/cloudflare-one-casb)
 - **/packages**: Containing shared packages used across our various apps.
-  - packages/eslint-config: Eslint config used by all apps and packages.
   - packages/typescript-config: tsconfig used by all apps and packages.
   - packages/mcp-common: Shared common tools and scripts to help manage this repo.
 

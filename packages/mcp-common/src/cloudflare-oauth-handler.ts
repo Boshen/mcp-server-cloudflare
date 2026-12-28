@@ -535,7 +535,7 @@ export function createAuthHandlers({
 					await rememberConsent(c)
 				)
 			) {
-				return redirectToCloudflare(c, oauthReqInfo, scopes)
+				return await redirectToCloudflare(c, oauthReqInfo, scopes)
 			}
 
 			// describeConsent() first: a failed client lookup leaves nothing in KV.
@@ -607,7 +607,7 @@ export function createAuthHandlers({
 			const approved = await c.env.OAUTH_PROVIDER.approveConsent(c.req.raw, handle, {
 				remember: await rememberConsent(c),
 			})
-			return redirectToCloudflare(c, approved.request, scopes, approved.headers)
+			return await redirectToCloudflare(c, approved.request, scopes, approved.headers)
 		} catch (e) {
 			c.var.sentry?.recordError(e)
 			let message: string | undefined

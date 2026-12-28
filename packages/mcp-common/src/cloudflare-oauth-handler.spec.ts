@@ -7,7 +7,7 @@ import {
 import { http, HttpResponse } from 'msw'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { refreshAuthToken } from './cloudflare-auth'
+import { generatePKCECodes, refreshAuthToken } from './cloudflare-auth'
 import {
 	createAuthHandlers,
 	getUserAndAccounts,
@@ -675,5 +675,28 @@ describe('createAuthHandlers authorize route', () => {
 		expect(response.status).toBe(503)
 		expect(response.headers.get('retry-after')).toBe('30')
 		await expect(response.json()).resolves.toMatchObject({ error: 'temporarily_unavailable' })
+	})
+
+	it('returns an OAuth error when the upstream redirect fails', async () => {
+		vi.mocked(generatePKCECodes).mockResolvedValue({ codeChallenge: 'c', codeVerifier: 'v' })
+		const app = createAuthHandlers({ scopes: {}, metrics })
+		const response = await app.fetch(
+			new Request('https://mcp.example.com/oauth/authorize?client_id=abc'),
+			authorizeEnv({
+				async parseAuthRequest() {
+					return { clientId: 'abc' } as Awaited<ReturnType<OAuthHelpers['parseAuthRequest']>>
+				},
+				async isConsentRemembered() {
+					return true
+				},
+				async beginUpstream() {
+					throw new Error('KV PUT failed')
+				},
+			}),
+			executionCtx
+		)
+
+		expect(response.status).toBe(500)
+		await expect(response.json()).resolves.toMatchObject({ error: 'server_error' })
 	})
 })

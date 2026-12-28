@@ -22,15 +22,11 @@ import { initializeClient, runTask } from './utils' // Helper functions
 eachModel('$modelName', ({ model }) => {
 	// Optional: Run tests for multiple models
 	describeEval('A descriptive name for the evaluation suite', {
-		data: async () => [
-			/* Test cases */
-		],
+		data: async () => [/* Test cases */],
 		task: async (input) => {
 			/* Test logic */
 		},
-		scorers: [
-			/* Scoring functions */
-		],
+		scorers: [/* Scoring functions */],
 		threshold: 1, // Passing score threshold
 		timeout: 60000, // Test timeout
 	})

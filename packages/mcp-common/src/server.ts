@@ -100,8 +100,9 @@ function createCloudflareMcpServerFactory<Env>(
 	}
 }
 
-export interface CreateCloudflareMcpHandlerOptions<Env>
-	extends CloudflareMcpServerFactoryOptions<Env> {
+export interface CreateCloudflareMcpHandlerOptions<
+	Env,
+> extends CloudflareMcpServerFactoryOptions<Env> {
 	handler?: Omit<CreateMcpHandlerOptions, 'authContext' | 'legacy'>
 }
 

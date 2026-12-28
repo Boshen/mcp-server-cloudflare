@@ -6,11 +6,12 @@ describe('get_file_name_from_path', () => {
 	it('strips file:// protocol from path', async () => {
 		const path = await stripProtocolFromFilePath('file:///files/contents/cats')
 		expect(path).toBe('/files/contents/cats')
-	}),
-		it('leaves protocol-less paths untouched', async () => {
-			const path = await stripProtocolFromFilePath('/files/contents/cats')
-			expect(path).toBe('/files/contents/cats')
-		})
+	})
+
+	it('leaves protocol-less paths untouched', async () => {
+		const path = await stripProtocolFromFilePath('/files/contents/cats')
+		expect(path).toBe('/files/contents/cats')
+	})
 })
 
 describe('toWorkdirPath', () => {

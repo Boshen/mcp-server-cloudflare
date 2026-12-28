@@ -55,7 +55,8 @@ export async function handleZonesList({
 		return response.result
 	} catch (error) {
 		throw new Error(
-			`Failed to list zones: ${error instanceof Error ? error.message : String(error)}`
+			`Failed to list zones: ${error instanceof Error ? error.message : String(error)}`,
+			{ cause: error }
 		)
 	}
 }

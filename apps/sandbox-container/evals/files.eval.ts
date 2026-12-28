@@ -19,11 +19,7 @@ eachModel('$modelName', ({ model }) => {
 		task: async (input) => {
 			const client = await initializeClient()
 			const { promptOutput } = await runTask(client, model, input)
-			const fileRead = client.listTools().find((tool) => {
-				if (tool.name === 'container_file_read') {
-					return tool
-				}
-			})
+			const fileRead = client.listTools().find((tool) => tool.name === 'container_file_read')
 
 			assert(fileRead !== undefined)
 			const result = await client.callTool(

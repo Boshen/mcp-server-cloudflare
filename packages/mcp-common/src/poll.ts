@@ -10,7 +10,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 export async function pollUntilReady<T>({
 	taskFn,
-	checkFn = (result: T) => Boolean(result),
+	checkFn = Boolean,
 	intervalSeconds = 5,
 	maxWaitSeconds = 60,
 	onError = () => {},

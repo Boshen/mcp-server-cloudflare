@@ -114,7 +114,7 @@ export function registerHyperdriveTools<Env>(context: McpRegistrationContext<Env
 					content: [
 						{
 							type: 'text',
-							text: JSON.stringify({ success: true, hyperdrive_id: hyperdrive_id }),
+							text: JSON.stringify({ success: true, hyperdrive_id }),
 						},
 					],
 				}

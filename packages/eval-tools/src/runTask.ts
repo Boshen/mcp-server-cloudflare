@@ -1,7 +1,7 @@
-import { type MCPClientManager } from 'agents/mcp/client'
 import { generateText, jsonSchema, stepCountIs, tool } from 'ai'
 import { z } from 'zod'
 
+import type { MCPClientManager } from 'agents/mcp/client'
 import type { GenerateTextResult, LanguageModel, ToolCallPart, ToolSet } from 'ai'
 
 export async function runTask(

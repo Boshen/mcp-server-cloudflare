@@ -18,7 +18,7 @@ export class MetricsTracker {
 	logEvent(event: MetricsEvent): void {
 		try {
 			event.serverInfo = this.mcpServerInfo
-			let dataPoint = event.toDataPoint()
+			const dataPoint = event.toDataPoint()
 			this.wae.writeDataPoint(dataPoint)
 		} catch (e) {
 			console.error(`Failed to log metrics event, ${e}`)

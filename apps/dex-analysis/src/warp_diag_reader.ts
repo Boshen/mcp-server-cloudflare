@@ -3,7 +3,7 @@ import JSZip from 'jszip'
 
 import { cloudflareFetch } from '@repo/mcp-common/src/user-agent'
 
-import { type Env } from './dex-analysis.context'
+import type { Env } from './dex-analysis.context'
 
 // Helper for reading large WARP diag zip archives.
 // Holds the contents in memory between requests from the agent for specific files

@@ -63,10 +63,16 @@ export default defineConfig({
 		},
 		rules: {
 			// Rules from the previous ESLint config that the preset does not enable.
+			'eslint/no-constant-condition': ['error', { checkLoops: 'all' }],
 			'eslint/no-inner-declarations': 'error',
 			'eslint/prefer-rest-params': 'error',
 			'eslint/prefer-spread': 'error',
 			'typescript/no-namespace': 'error',
+			// `ban-types` also reported `{}` inside intersections such as `T & {}`.
+			'typescript/no-restricted-types': [
+				'error',
+				{ types: { '{}': 'Use `object`, `unknown` or `Record<string, never>`.' } },
+			],
 			'typescript/no-this-alias': 'error',
 			'typescript/no-wrapper-object-types': 'error',
 			'turbo/no-undeclared-env-vars': 'error',

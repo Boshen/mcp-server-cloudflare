@@ -35,4 +35,4 @@ jobs:
       - uses: ./.github/actions/setup
 
       - name: Build Workers
-        run: pnpm turbo deploy -- -e staging --dry-run
+        run: pnpm exec vp run -r --concurrency-limit 10 --log grouped deploy -e staging --dry-run

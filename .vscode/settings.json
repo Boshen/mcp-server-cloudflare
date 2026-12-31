@@ -12,7 +12,6 @@
 	"files.associations": {
 		"**/packages/tools/bin/*": "shellscript",
 		"**/*.css": "tailwindcss",
-		"turbo.json": "jsonc",
 		"**/packages/typescript-config/*.json": "jsonc"
 	}
 }

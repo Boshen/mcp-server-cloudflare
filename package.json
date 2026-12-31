@@ -36,7 +36,6 @@
 		"@vitest/ui": "catalog:",
 		"eslint-plugin-turbo": "2.4.2",
 		"syncpack": "13.0.3",
-		"turbo": "2.5.0",
 		"typescript": "5.5.4",
 		"vite": "catalog:",
 		"vite-plus": "catalog:",

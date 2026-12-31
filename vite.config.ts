@@ -77,7 +77,19 @@ export default defineConfig({
 			],
 			'typescript/no-this-alias': 'error',
 			'typescript/no-wrapper-object-types': 'error',
-			'turbo/no-undeclared-env-vars': 'error',
+			// Without a turbo.json, the environment variables that code may read are listed here.
+			'turbo/no-undeclared-env-vars': [
+				'error',
+				{
+					allowList: [
+						'^CLOUDFLARE_ACCOUNT_ID$',
+						'^CLOUDFLARE_API_TOKEN$',
+						'^CLOUDFLARE_STAGING_API_TOKEN$',
+						'^FORCE_COLOR$',
+						'^RUNNER_TEMP$',
+					],
+				},
+			],
 
 			'vite-plus/prefer-vite-plus-imports': 'error',
 

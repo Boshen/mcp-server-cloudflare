@@ -15,7 +15,7 @@ This monorepo has two top-level directories: `/apps` and `/packages`.
   - packages/typescript-config: tsconfig used by all apps and packages.
   - packages/mcp-common: Shared common tools and scripts to help manage this repo.
 
-We use [TurboRepo](https://turbo.build/) and [pnpm](https://pnpm.io/) to manage this repository. TurboRepo manages the monorepo by ensuring commands are run across all apps.
+We use [Vite+](https://viteplus.dev/) and [pnpm](https://pnpm.io/) to manage this repository. [`vp run`](https://viteplus.dev/guide/run) runs a `package.json` script across all apps, for example `pnpm exec vp run -r --cache types`. Arguments for the script go after its name, without `--`.
 
 ## Getting Started
 

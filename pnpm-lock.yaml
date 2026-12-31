@@ -68,9 +68,6 @@ importers:
       syncpack:
         specifier: 13.0.3
         version: 13.0.3(typescript@5.5.4)
-      turbo:
-        specifier: 2.5.0
-        version: 2.5.0
       typescript:
         specifier: 5.5.4
         version: 5.5.4

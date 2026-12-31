@@ -16,13 +16,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
+        with:
+          cache: true
 
       - name: Syncpack lint
-        run: pnpm check:deps
+        run: vp run check:deps
       - name: Check formatting, lint and types
-        run: pnpm check
+        run: vp check
       - name: Run tests
-        run: pnpm test
+        run: vp run test
 
   build-workers:
     name: Build Workers
@@ -33,6 +35,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
+        with:
+          cache: true
 
       - name: Build Workers
-        run: pnpm exec vp run -r --concurrency-limit 10 --log grouped deploy -e staging --dry-run
+        run: vp run -r --concurrency-limit 10 --log grouped deploy -e staging --dry-run

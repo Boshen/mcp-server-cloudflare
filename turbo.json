@@ -7,20 +7,6 @@
 			"env": ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "CLOUDFLARE_STAGING_API_TOKEN"],
 			"outputs": ["dist"],
 			"outputLogs": "new-only"
-		},
-		"eval:ci": {
-			"dependsOn": ["^eval:ci"],
-			"outputLogs": "new-only"
-		},
-		"types": {
-			"dependsOn": ["^types"],
-			"outputLogs": "new-only"
-		},
-		"//#check:format": {
-			"outputLogs": "new-only"
-		},
-		"//#check:deps": {
-			"outputLogs": "new-only"
 		}
 	}
 }

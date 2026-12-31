@@ -1,5 +1,0 @@
-#!/bin/bash
-set -euo pipefail
-
-vp test run --silent --testTimeout=15000
-

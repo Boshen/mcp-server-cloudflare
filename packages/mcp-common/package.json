@@ -5,8 +5,7 @@
 	"sideEffects": false,
 	"main": "./src/index.ts",
 	"scripts": {
-		"test": "vp test run",
-		"test:coverage": "run-vitest-coverage"
+		"test": "vp test run"
 	},
 	"dependencies": {
 		"@cloudflare/workers-oauth-provider": "catalog:",

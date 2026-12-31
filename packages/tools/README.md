@@ -8,12 +8,8 @@ A collection of shared scripts for automating the monorepo while ensuring consis
 
 Simple shell scripts for common development tasks:
 
-- `run-vitest`: Run tests
-- `run-vitest-ci`: Run tests in CI mode
-- `run-turbo`: Run Turbo commands with tracking disabled
 - `run-wrangler-deploy`: Deploy using Wrangler
-- `run-wrangler-types`: Generate Wrangler types
-- `run-fix-deps`: Fix dependencies
+- `run-changeset-new`: Create a changeset
 
 ### Runx CLI
 

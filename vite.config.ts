@@ -46,6 +46,8 @@ export default defineConfig({
 		],
 		ignorePatterns: [
 			'.changeset',
+			// `changeset version` writes code blocks that Oxfmt formats differently.
+			'**/CHANGELOG.md',
 			'.github/',
 			'pnpm-lock.yaml',
 			'worker-configuration.d.ts',

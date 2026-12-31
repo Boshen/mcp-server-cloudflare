@@ -19,10 +19,8 @@ jobs:
 
       - name: Syncpack lint
         run: pnpm check:deps
-      - name: Run linter
-        run: pnpm check:turbo
-      - name: Run linter (formatting)
-        run: pnpm check:format
+      - name: Check formatting, lint and types
+        run: pnpm check
       - name: Run tests
         run: pnpm test
 

@@ -8,7 +8,6 @@ A collection of shared scripts for automating the monorepo while ensuring consis
 
 Simple shell scripts for common development tasks:
 
-- `run-tsc`: Run TypeScript type checking
 - `run-vitest`: Run tests
 - `run-vitest-ci`: Run tests in CI mode
 - `run-turbo`: Run Turbo commands with tracking disabled

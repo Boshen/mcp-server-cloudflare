@@ -3,7 +3,6 @@
 	"version": "0.6.0",
 	"private": true,
 	"scripts": {
-		"check:types": "run-tsc",
 		"deploy": "run-wrangler-deploy",
 		"deploy:staging": "wrangler deploy --env staging",
 		"deploy:production": "wrangler deploy --env production",

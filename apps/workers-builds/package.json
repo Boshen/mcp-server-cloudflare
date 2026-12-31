@@ -3,7 +3,6 @@
 	"version": "0.3.0",
 	"private": true,
 	"scripts": {
-		"check:types": "run-tsc",
 		"deploy": "run-wrangler-deploy",
 		"dev": "vp dev",
 		"start": "vp dev",

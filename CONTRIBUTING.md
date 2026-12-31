@@ -29,6 +29,20 @@ Install dependencies:
 pnpm install
 ```
 
+### Checks
+
+To check formatting, lint and types in all packages:
+
+```bash
+pnpm check
+```
+
+To fix formatting and lint findings where possible:
+
+```bash
+pnpm check:fix
+```
+
 ### Testing
 
 The project uses Vitest as the testing framework with [fetchMock](https://developers.cloudflare.com/workers/testing/vitest-integration/test-apis/) for API mocking.

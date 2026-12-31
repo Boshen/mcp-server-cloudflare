@@ -2,6 +2,9 @@ import cloudflare from '@cloudflare/oxlint-config/vite-plus'
 import { defineConfig } from 'vite-plus'
 
 export default defineConfig({
+	test: {
+		projects: ['apps/*/vitest.config.ts', 'packages/*/vitest.config.ts'],
+	},
 	fmt: {
 		trailingComma: 'es5',
 		tabWidth: 2,
@@ -53,13 +56,12 @@ export default defineConfig({
 	lint: {
 		extends: [cloudflare],
 		env: cloudflare.env,
-		jsPlugins: ['eslint-plugin-turbo'],
+		jsPlugins: ['eslint-plugin-turbo', { name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
 		// Wrangler generates `worker-configuration.d.ts` with `/* eslint-disable */`.
 		ignorePatterns: [...cloudflare.ignorePatterns, 'worker-configuration.d.ts'],
 		options: {
 			typeAware: true,
-			// `pnpm check:turbo` also runs `tsc` in each package.
-			typeCheck: false,
+			typeCheck: true,
 		},
 		rules: {
 			// Rules from the previous ESLint config that the preset does not enable.
@@ -76,6 +78,8 @@ export default defineConfig({
 			'typescript/no-this-alias': 'error',
 			'typescript/no-wrapper-object-types': 'error',
 			'turbo/no-undeclared-env-vars': 'error',
+
+			'vite-plus/prefer-vite-plus-imports': 'error',
 
 			// Options from the previous ESLint config.
 			'eslint/no-unused-vars': [
@@ -161,8 +165,5 @@ export default defineConfig({
 				},
 			},
 		],
-	},
-	test: {
-		projects: ['apps/*/vitest.config.ts', 'packages/*/vitest.config.ts'],
 	},
 })

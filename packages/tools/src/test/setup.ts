@@ -5,3 +5,5 @@ delete process.env.FORCE_COLOR
 // This import ensures that tests work without
 // needing to import this manually.
 await import('zx/globals')
+
+export {}

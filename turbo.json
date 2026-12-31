@@ -8,14 +8,6 @@
 			"outputs": ["dist"],
 			"outputLogs": "new-only"
 		},
-		"check": {
-			"dependsOn": ["^check:types", "check:types", "//#check:lint"],
-			"outputLogs": "new-only"
-		},
-		"check:types": {
-			"dependsOn": ["^check:types"],
-			"outputLogs": "new-only"
-		},
 		"eval:ci": {
 			"dependsOn": ["^eval:ci"],
 			"outputLogs": "new-only"
@@ -23,9 +15,6 @@
 		"types": {
 			"dependsOn": ["^types"],
 			"outputLogs": "new-only"
-		},
-		"//#check:lint": {
-			"cache": false
 		},
 		"//#check:format": {
 			"outputLogs": "new-only"

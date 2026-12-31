@@ -25,6 +25,4 @@ Available commands:
 
 - `deploy-published-workers`: Deploy Cloudflare Workers (based on which packages changesets marked as published in the release).
 
-Note:
-
-The CLI will automatically use Bun if available, but falls back to tsx if not installed.
+Node.js runs the CLI directly, without a build step. Relative imports need the `.ts` extension.

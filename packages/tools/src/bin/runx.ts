@@ -2,7 +2,7 @@ import 'zx/globals'
 import { program } from '@commander-js/extra-typings'
 import { catchProcessError } from '@jahands/cli-tools'
 
-import { deployPublishedWorkersCmd } from '../cmd/deploy-published-packages'
+import { deployPublishedWorkersCmd } from '../cmd/deploy-published-packages.ts'
 
 program
 	.name('runx')

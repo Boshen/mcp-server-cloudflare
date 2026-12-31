@@ -2,7 +2,7 @@ import { Command } from '@commander-js/extra-typings'
 import { validateArg } from '@jahands/cli-tools'
 import z from 'zod'
 
-import { getPublishedPackages } from '../changesets'
+import { getPublishedPackages } from '../changesets.ts'
 
 export const deployPublishedWorkersCmd = new Command('deploy-published-workers')
 	.description(

@@ -53,6 +53,8 @@ export default defineConfig({
 	lint: {
 		extends: [cloudflare],
 		env: cloudflare.env,
+		jsPlugins: ['eslint-plugin-turbo'],
+		// Wrangler generates `worker-configuration.d.ts` with `/* eslint-disable */`.
 		ignorePatterns: [...cloudflare.ignorePatterns, 'worker-configuration.d.ts'],
 		options: {
 			typeAware: true,
@@ -67,6 +69,7 @@ export default defineConfig({
 			'typescript/no-namespace': 'error',
 			'typescript/no-this-alias': 'error',
 			'typescript/no-wrapper-object-types': 'error',
+			'turbo/no-undeclared-env-vars': 'error',
 
 			// Options from the previous ESLint config.
 			'eslint/no-unused-vars': [
@@ -120,9 +123,16 @@ export default defineConfig({
 		},
 		overrides: [
 			{
+				// From the previous ESLint config. The preset turns it off for TypeScript files.
+				files: ['**/*.{ts,tsx,mts,cts}'],
+				rules: { 'eslint/no-class-assign': 'error' },
+			},
+			{
 				// `ProvidedEnv` is extended through declaration merging.
 				files: ['**/*.d.ts'],
-				rules: { 'typescript/no-empty-object-type': 'off' },
+				rules: {
+					'typescript/no-empty-object-type': ['error', { allowInterfaces: 'with-single-extends' }],
+				},
 			},
 			{
 				// `cliError` returns an error that the CLI prints without a stack trace.

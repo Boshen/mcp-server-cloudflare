@@ -35,6 +35,8 @@ overrides:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
   vitest: 5.1.2
 
+packageExtensionsChecksum: sha256-WJGa/yHInpkQuJtYqCrhPduKHWowjKJh5G11BxVg/jY=
+
 importers:
 
   .:
@@ -60,6 +62,9 @@ importers:
       '@vitest/ui':
         specifier: 'catalog:'
         version: 5.1.2(vitest@5.1.2)
+      eslint-plugin-turbo:
+        specifier: 2.4.2
+        version: 2.4.2(turbo@2.5.0)
       syncpack:
         specifier: 13.0.3
         version: 13.0.3(typescript@5.5.4)
@@ -2969,6 +2974,10 @@ packages:
   dom-accessibility-api@0.5.16:
     resolution: {integrity: sha512-X7BJ2yElsnOJ30pZF4uIIDfBEVgF4XEBxL9Bxhy6dnrm5hkzqmsWHGTiHqRiITNhMyFLyAiWndIJP7Z1NTteDg==}
 
+  dotenv@16.0.3:
+    resolution: {integrity: sha512-7GO6HghkA5fYG9TYnNxi14/7K9f5occMlp3zXAuSxn7CKCxt9xbNWG7yF8hTCSUchlfWSe3uLmlPfigevRItzQ==}
+    engines: {node: '>=12'}
+
   dunder-proto@1.0.1:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
     engines: {node: '>= 0.4'}
@@ -3050,6 +3059,15 @@ packages:
   eslint-plugin-no-only-tests@3.4.0:
     resolution: {integrity: sha512-4S3/9Nb7A2tiMcpzEQE9bQSlpeOz6WJkgryBuou/SA8W2x2c8Zf4j0NvTKBjv6qNhF9T79tmkecm/0CHqV0UGg==}
     engines: {node: '>=5.0.0'}
+
+  eslint-plugin-turbo@2.4.2:
+    resolution: {integrity: sha512-67IZtvOFaWDnUmYMV3luRIE1kqL+ok5MxPEsIPUqH2vQggML7jmZFZx/P9jhXAoFH+pViEz5QEzDa2DBLHqzQg==}
+    peerDependencies:
+      eslint: '>6.6.0'
+      turbo: '>2.0.0'
+    peerDependenciesMeta:
+      eslint:
+        optional: true
 
   esprima@4.0.1:
     resolution: {integrity: sha512-eGuFFw7Upda+g4p+QHvnW0RyTX/SVeJBDM/gCtMARO0cLuT2HcEKnTPvhjV6aGeqrCB/sbNop0Kszm0jsaWU4A==}
@@ -6553,6 +6571,8 @@ snapshots:
 
   dom-accessibility-api@0.5.16: {}
 
+  dotenv@16.0.3: {}
+
   dunder-proto@1.0.1:
     dependencies:
       call-bind-apply-helpers: 1.0.2
@@ -6647,6 +6667,11 @@ snapshots:
   escape-html@1.0.3: {}
 
   eslint-plugin-no-only-tests@3.4.0: {}
+
+  eslint-plugin-turbo@2.4.2(turbo@2.5.0):
+    dependencies:
+      dotenv: 16.0.3
+      turbo: 2.5.0
 
   esprima@4.0.1: {}
 

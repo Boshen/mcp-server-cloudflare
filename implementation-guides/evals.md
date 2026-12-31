@@ -11,7 +11,7 @@ Evals are automated tests designed to verify if an AI model correctly understand
 Evals are typically built using a testing framework like `vitest` combined with specialized evaluation libraries like `vitest-evals`. The main structure revolves around `describeEval`:
 
 ```typescript
-import { expect } from 'vitest'
+import { expect } from 'vite-plus/test'
 import { describeEval } from 'vitest-evals'
 
 import { checkFactuality } from '@repo/eval-tools/src/scorers'
@@ -85,13 +85,13 @@ eachModel('$modelName', ({ model }) => {
       - (Optional) Interact with the system state if necessary to verify side effects.
     - Return the `promptOutput`.
 8.  **Configure Scorers and Threshold:** Choose appropriate scorers (often `checkFactuality`) and set a `threshold`.
-9.  **Run Tests:** Execute the evals using your test runner (e.g., `vitest run`).
+9.  **Run Tests:** Execute the evals with `pnpm eval:ci`, or `pnpm eval:dev` to rerun them on changes.
 
 ## Example Structure (Simplified)
 
 ```typescript
 // my-feature.eval.ts
-import { expect } from 'vitest'
+import { expect } from 'vite-plus/test'
 import { describeEval } from 'vitest-evals'
 
 import { checkFactuality } from '@repo/eval-tools/src/scorers'

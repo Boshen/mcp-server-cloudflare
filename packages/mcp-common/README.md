@@ -12,7 +12,7 @@ Product-specific tool registrars, schemas, and API adapters live in their owning
 - Workers tools are shared by Workers Bindings, Workers Builds, and Workers Observability
 - zone tools are shared by DNS Analytics and GraphQL
 
-The separate `@repo/tools` package contains monorepo command-line scripts for linting, typechecking, releases, and deployment. It does not contain MCP tools.
+The separate `@repo/tools` package contains monorepo command-line scripts for releases and deployment. It does not contain MCP tools.
 
 ## Application assembly
 

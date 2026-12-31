@@ -21,7 +21,7 @@
 		"test": "vp test run --passWithNoTests",
 		"fix:format": "vp fmt",
 		"fix:deps": "syncpack fix-mismatches",
-		"test:watch": "vp test",
+		"test:watch": "vp test watch",
 		"eval:ci": "vp run -r eval:ci",
 		"eval:dev": "vp run -r eval:dev",
 		"update-deps": "syncpack update"

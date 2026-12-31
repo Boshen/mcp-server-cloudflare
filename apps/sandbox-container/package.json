@@ -9,7 +9,7 @@
 		"start": "wrangler dev",
 		"test": "vp test run",
 		"types": "wrangler types",
-		"eval:dev": "start-server-and-test --expect 404 eval:server http://localhost:8976 'vp test --testTimeout=60000 --config vitest.config.evals.ts'",
+		"eval:dev": "start-server-and-test --expect 404 eval:server http://localhost:8976 'vp test watch --testTimeout=60000 --config vitest.config.evals.ts'",
 		"eval:server": "wrangler dev --var ENVIRONMENT:test --var DEV_DISABLE_OAUTH:true --var DEV_CLOUDFLARE_EMAIL:mcp-server-eval-account@workers-for-platforms-dev.cfdata.org",
 		"eval:ci": "start-server-and-test --expect 404 eval:server http://localhost:8976 'vp test run --testTimeout=60000 --config vitest.config.evals.ts'"
 	},

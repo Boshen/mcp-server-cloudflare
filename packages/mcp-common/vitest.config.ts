@@ -24,6 +24,8 @@ export default defineConfig({
 	],
 
 	test: {
+		// The Workers plugin drops the source maps of cached modules, so failures would point at wrong lines.
+		fsModuleCache: false,
 		setupFiles: ['./src/test/msw-setup.ts'],
 	},
 

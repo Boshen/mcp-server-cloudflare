@@ -34,5 +34,9 @@ export default defineConfig({
 			},
 		}),
 	],
-	test: { include: ['server/**/*.spec.ts'] },
+	test: {
+		// The Workers plugin drops the source maps of cached modules, so failures would point at wrong lines.
+		fsModuleCache: false,
+		include: ['server/**/*.spec.ts'],
+	},
 })

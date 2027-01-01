@@ -8,5 +8,8 @@ export default defineConfig({
 			wrangler: { configPath: `${__dirname}/wrangler.json` },
 		}),
 	],
-	test: {},
+	test: {
+		// The Workers plugin drops the source maps of cached modules, so failures would point at wrong lines.
+		fsModuleCache: false,
+	},
 })
